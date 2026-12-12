@@ -1,0 +1,33 @@
+# игнорируем всё в data/ по умолчанию
+*
+!*.md
+!*.py
+!.gitignore
+!*.ipynb
+
+# картинки в корне data/ 
+!*.png
+!*.jpg
+!*.jpeg
+!*.gif
+!*.svg
+!*.webp
+
+# папки с картинками
+!images/
+!images/**
+
+# разрешаем папки
+!raw/
+!interim/
+!processed/
+
+# игнорируем сами файлы внутри папок
+raw/*
+interim/*
+processed/*
+
+# исключая гиткипер
+!raw/.gitkeep
+!interim/.gitkeep
+!processed/.gitkeep
