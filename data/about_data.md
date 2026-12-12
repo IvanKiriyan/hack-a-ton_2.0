@@ -12,7 +12,7 @@
 2. Запускаем скрипт командой `python prepare_data.py`
 3. Enjoy.  
 
-![img1](data/images/1_use_prepare_data.png)
+![img1](/images/1_use_prepare_data.png)
 
 ## Работа с готовым датасетом
 
