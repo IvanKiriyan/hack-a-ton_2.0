@@ -9,6 +9,7 @@ https://drive.google.com/drive/folders/1wWArH02_woFJS8mxxIUYjDR26h58t_rK?usp=sha
 
 - glue_data.ipynb -- объединение данных в один csv
 - data_min_info.ipynb -- минимальное отображение данных
+- user_data_union_sessions.ipynb -- ноутбук с объединением перекрывающихся сессий пользователя
 
 ## Поиск аномалий в передвижении пользователя
 
