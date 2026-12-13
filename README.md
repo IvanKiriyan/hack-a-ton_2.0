@@ -52,9 +52,9 @@ source .venv/bin/activate
 # Задача 5 - анализ простоев в работе вышек, предсказание длительности и алертинг.
 
 ## В проекте 3 ноутбука:
-1. `[downtime_predict.ipynb](downtime_prediction/downtime_predict.ipynb)`
-2. `[downtime_predict_model.ipynb](downtime_prediction/downtime_predict_model.ipynb)`
-3. `[downtime_predict_demo_alert.ipynb](downtime_prediction/downtime_predict_demo_alert.ipynb)`
+1. [downtime_predict.ipynb](downtime_prediction/downtime_predict.ipynb)
+2. [downtime_predict_model.ipynb](downtime_prediction/downtime_predict_model.ipynb)
+3. [downtime_predict_demo_alert.ipynb](downtime_prediction/downtime_predict_demo_alert.ipynb)
 
 ### Ноутбук 1 - исследование и когорта (`downtime_predict.ipynb`)
 
@@ -65,6 +65,8 @@ source .venv/bin/activate
 3. **Построили когорту станций** - по `active_day_frac` и `active_window_frac` на обучающем периоде (июнь–сентябрь). Пороги 0.9 / 0.7 обоснованы распределениями: `active_day_frac` бимодальное (долина 0.85–0.9), `active_window_frac` - монотонно убывающее, 0.7 даёт 234 станции с медианой 0.79. Исключили 33 гео-выброса (другие города Китая). **Итог: 234 станции.**
 4. **Сетевая активность** - посчитали `network_starts` (число стартов во всей сети по 15-мин окнам), чтобы отличать "станция не работает" от "логи не пришли".
 5. **Сохранили артефакты** - `cohort_07_stations.csv` (234 ID), `activity.parquet` (метрики отбора), `load_matrix_07.parquet` (нагрузка), `norm_07.parquet` (норма), `network_starts.parquet`, `episodes_07.parquet`, `cohort_comparison.csv`.
+
+![img5](/data/images/5_cohort.png)
 
 **Зачем:** отделить тяжёлые расчёты (нагрузка, норма, эпизоды) от моделирования. Дальше второй ноутбук читает готовые артефакты и не пересчитывает 20–30 минут работы.
 
@@ -81,6 +83,8 @@ source .venv/bin/activate
 7. **Три режима алертинга** - по бюджетам ложных (0.10 / 0.25 / 0.50 ложных/станция/день): conservative (порог 0.640, precision 0.696, recall 0.220), balanced (0.615, 0.663, 0.460), aggressive (0.500, 0.631, 0.672).
 8. **Финальная оценка на test** - HistGB, обучен на всём train, пороги зафиксированы. AP = **0.634**, AUC = 0.860. Precision/recall на test: 0.645 / 0.468 (balanced) - почти как на val, модель стабильна.
 9. **Сохранили артефакты** - `features_simple.parquet` (признаки), `baseline_rules.csv`, `lr_model.joblib`, `lr_val_predictions.parquet`, `downstream2_model_and_thresholds.joblib`, `final_hgb_model.joblib` (финальная модель + 15 признаков), `final_test_results.csv`, `final_val_vs_test.csv`, `final_test_predictions.parquet`, `alert_config.json` (параметры пайплайна, режимы, ожидаемая длительность).
+
+![img6](/data/images/6_model.png)
 
 **Зачем:** обучить модель, выбрать пороги, честно оценить на test. Результат - самодостаточный артефакт: модель + конфиг + когорта. Его читает третий ноутбук (демо алертинга) и применяет к новому `df`.
 
@@ -129,3 +133,5 @@ source .venv/bin/activate
 - дневные алерты с высоким `score` (0.68–0.71) и ожидаемой длительностью 60–90 мин
 - ночные алерты в конце списка из-за понижающего `night_factor = 0.3`
  
+[Детальнее о проекте](downtime_prediction/about_downtime_prediction.md)
+
