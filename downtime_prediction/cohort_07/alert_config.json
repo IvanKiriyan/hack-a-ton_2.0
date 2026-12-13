@@ -1,0 +1,65 @@
+{
+  "pipeline": {
+    "window_min": 15,
+    "low_frac": 0.3,
+    "norm_min": 1.0,
+    "history_days": 28,
+    "min_obs": 7
+  },
+  "features": [
+    "load_1",
+    "load_2",
+    "norm_1",
+    "norm_2",
+    "ratio_1",
+    "ratio_2",
+    "delta_load",
+    "delta_ratio",
+    "is_zero_1",
+    "is_zero_2",
+    "recovery",
+    "is_weekend",
+    "near_07_23",
+    "hour",
+    "dow"
+  ],
+  "alert_modes": {
+    "conservative": {
+      "threshold": 0.64,
+      "description": "Осторожный: меньше алертов, выше precision",
+      "target_budget_false_per_station_day": 0.1,
+      "val_precision": 0.696,
+      "val_recall": 0.22,
+      "test_precision": 0.672,
+      "test_recall": 0.2
+    },
+    "balanced": {
+      "threshold": 0.615,
+      "description": "Сбалансированный: компромисс precision/recall",
+      "target_budget_false_per_station_day": 0.25,
+      "val_precision": 0.663,
+      "val_recall": 0.46,
+      "test_precision": 0.645,
+      "test_recall": 0.468
+    },
+    "aggressive": {
+      "threshold": 0.5,
+      "description": "Агрессивный: больше алертов, выше recall",
+      "target_budget_false_per_station_day": 0.5,
+      "val_precision": 0.631,
+      "val_recall": 0.672,
+      "test_precision": 0.617,
+      "test_recall": 0.684
+    }
+  },
+  "expected_duration_by_score": {
+    "0.0-0.5": 15.0,
+    "0.5-0.6": 60.0,
+    "0.6-0.7": 60.0,
+    "0.7-0.8": 90.0
+  },
+  "cohort_size": 234,
+  "model_name": "HistGB",
+  "model_ap_val": 0.6461,
+  "model_ap_test": 0.6339
+}
